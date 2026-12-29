@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff7900">
+<title>Support Vortexia</title>
+<style>
+:root{--orange:#ff7900;--orange2:#ff9b21;--bg:#080808;--panel:#111;--muted:#a7a7a7;--line:#292929;--white:#f7f7f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 8%,#3b1b05 0,transparent 34%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:24px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:3px solid #f5e9d4;border-radius:50%;display:grid;place-items:center;color:#ffbf38;font-size:29px;font-weight:900;box-shadow:0 0 22px #ff790044}.brand strong{font-size:21px;letter-spacing:1px}.brand small{display:block;color:#aaa;font-size:12px;margin-top:2px}.admin-open{border:1px solid #444;background:#111;color:#ddd;padding:10px 14px;border-radius:12px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:34px 0 22px}.eyebrow{color:var(--orange2);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:12px 0 16px;letter-spacing:-3px}.hero h1 span{color:var(--orange)}.lead{color:#c6c6c6;line-height:1.7;max-width:540px}.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #444;background:#111;padding:9px 15px;border-radius:30px;font-size:12px;font-weight:800;margin-top:14px}.dot{width:9px;height:9px;background:var(--orange);border-radius:50%;box-shadow:0 0 12px var(--orange)}
+.visual{min-height:300px;border:1px solid #393939;border-radius:28px;background:linear-gradient(145deg,#17100b,#090909 65%);position:relative;overflow:hidden;display:grid;place-items:center;padding:26px}.orbit{width:220px;height:220px;border:2px solid var(--orange);border-radius:50%;transform:rotate(-22deg);display:grid;place-items:center;box-shadow:0 0 45px #ff790033}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #fff;border-radius:50%;width:275px;height:85px;transform:rotate(-22deg)}.orbit:after{width:190px;height:190px;border-color:#6a390e}.logo{font-size:105px;color:#f5e9d4;text-shadow:0 0 22px #ff7900}.visual-label{position:absolute;bottom:18px;right:20px;color:#888;font-size:11px;letter-spacing:2px}
+.content{display:grid;grid-template-columns:1fr .95fr;gap:22px;margin-top:20px}.panel{background:linear-gradient(160deg,#151515,#0d0d0d);border:1px solid #303030;border-radius:22px;padding:25px;box-shadow:0 18px 55px #0008}.panel h2{margin:0 0 8px;font-size:24px}.sub{color:#999;font-size:13px;line-height:1.55;margin:0 0 22px}.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 14px}.amount{background:#171717;border:1px solid #393939;color:#eee;border-radius:12px;padding:13px 5px;font-weight:800;cursor:pointer}.amount.active,.amount:hover{border-color:var(--orange);background:#2a180b;color:#ffb15b}.field-label{display:block;font-size:13px;font-weight:750;margin:18px 0 8px}.input{width:100%;border:1px solid #3b3b3b;background:#090909;color:#fff;border-radius:12px;padding:14px;font:inherit;outline:none}.input:focus{border-color:var(--orange)}.method{display:flex;align-items:center;gap:12px;border:1px solid #4b2a18;background:#21140d;padding:13px;border-radius:13px;margin:10px 0 18px}.bkash{background:#e2136e;color:white;border-radius:9px;padding:8px 12px;font-weight:900;font-size:15px}.method small{display:block;color:#c7a99a;margin-top:3px}.donate{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#ff6b00,#ffad24);font-size:16px;font-weight:950;color:#170b00;cursor:pointer;box-shadow:0 9px 28px #ff790033}.donate:disabled{opacity:.45;cursor:not-allowed}.fine{font-size:11px;color:#888;line-height:1.6;margin:13px 0 0}.benefits{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:20px}.benefit{display:flex;gap:12px;align-items:flex-start;color:#ddd;font-size:13px;line-height:1.45}.ico{width:38px;height:38px;flex:0 0 38px;border:1px solid #78400f;border-radius:12px;display:grid;place-items:center;color:#ff9a25;font-size:18px;background:#1c1008}.promise{margin-top:22px;border:1px solid #78400f;background:linear-gradient(90deg,#241305,#120d08);padding:16px;border-radius:14px;text-align:center;font-weight:850;color:#ffb04a}.foot{text-align:center;color:#777;font-size:12px;margin-top:35px}.foot b{color:#ff8a14}
+.admin{display:none;position:fixed;inset:0;background:#000c;z-index:5;overflow:auto;padding:18px}.admin-card{max-width:620px;margin:30px auto;background:#111;border:1px solid #444;border-radius:20px;padding:23px;box-shadow:0 20px 80px #000}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.close{background:#222;border:1px solid #444;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}.notice{background:#24170b;border:1px solid #75410f;color:#ffd5a0;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;margin:15px 0}.admin-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.secondary{border:1px solid #555;background:#202020;color:#eee;border-radius:11px;padding:12px 14px;cursor:pointer}.status{font-size:12px;color:#9ed7a3;min-height:18px;margin-top:10px}
+@media(max-width:780px){.hero,.content{grid-template-columns:1fr}.hero{padding-top:15px}.visual{min-height:230px}.orbit{width:170px;height:170px}.logo{font-size:82px}.benefits{gap:12px}.panel{padding:20px}}
+@media(max-width:390px){.amounts{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:1fr}.brand strong{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">◉</div><div><strong>VORTEXIA</strong><small>Discord Bot All Rounder</small></div></div>
+    <button class="admin-open" id="adminOpen">⚙ Admin Setup</button>
+  </header>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">COMMUNITY-POWERED • ALWAYS FREE</div>
+      <h1>Support <span>Vortexia.</span><br>Keep us growing.</h1>
+      <p class="lead">Your optional support helps us maintain hosting, improve performance, and build new features for the Vortexia community.</p>
+      <div class="pill"><span class="dot"></span> VORTEXIA.TOP</div>
+    </div>
+    <div class="visual" aria-label="Vortexia inspired orbit graphic"><div class="orbit"><div class="logo">◉</div></div><div class="visual-label">VORTEXIA • COMMUNITY</div></div>
+  </section>
+  <section class="content">
+    <div class="panel">
+      <h2>Support Vortexia <span style="color:#ff8b18">♥</span></h2>
+      <p class="sub">Choose an amount or enter your own. Every contribution is optional and appreciated.</p>
+      <div class="field-label">DONATION AMOUNT (BDT)</div>
+      <div class="amounts">
+        <button class="amount" data-amount="20">৳20</button>
+        <button class="amount" data-amount="50">৳50</button>
+        <button class="amount" data-amount="100">৳100</button>
+        <button class="amount" data-amount="200">৳200</button>
+      </div>
+      <label class="field-label" for="customAmount">CUSTOM AMOUNT</label>
+      <input class="input" id="customAmount" type="number" min="10" max="50000" step="1" placeholder="Enter amount (৳10 minimum)">
+      <div class="field-label">PAYMENT METHOD</div>
+      <div class="method"><span class="bkash">bKash</span><div><b>bKash only</b><small>Temporary payment method</small></div></div>
+      <button class="donate" id="donateBtn">♥ &nbsp; Donate Now</button>
+      <p class="fine">You’ll be redirected to Waitmark Pay checkout. Only complete a payment if the checkout details look correct. A return to this website does not by itself prove that a payment was verified.</p>
+    </div>
+    <div class="panel">
+      <h2>Your support makes a difference.</h2>
+      <p class="sub">Contributions help cover the ongoing work behind a free community bot.</p>
+      <div class="benefits">
+        <div class="benefit"><span class="ico">▤</span><span><b>Server Hosting</b><br>Keep Vortexia online.</span></div>
+        <div class="benefit"><span class="ico">ϟ</span><span><b>Better Performance</b><br>Improve reliability.</span></div>
+        <div class="benefit"><span class="ico">⚙</span><span><b>Continuous Updates</b><br>Fixes and improvements.</span></div>
+        <div class="benefit"><span class="ico">➤</span><span><b>New Features</b><br>Build more for the community.</span></div>
+      </div>
+      <div class="promise">VORTEXIA WILL REMAIN FREE FOR EVERYONE.</div>
+      <p class="fine" style="text-align:center">Supporting is completely optional. Thank you for being part of the Vortexia community!</p>
+    </div>
+  </section>
+  <footer class="foot">Made for the <b>Vortexia</b> community · <a href="https://vortexia.top/">vortexia.top</a></footer>
+</div>
+
+<div class="admin" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="admin-card">
+    <div class="admin-head"><div><div class="eyebrow">LOCAL CONFIGURATION</div><h2 id="adminTitle" style="margin:5px 0">Admin Setup</h2></div><button class="close" id="adminClose">Close ✕</button></div>
+    <div class="notice"><b>Important:</b> This is a single-file setup panel, not a secure online admin system. Settings saved here stay only in this browser. Do not enter a Secret Key here. For real payment verification and a protected shared admin panel, a backend is required.</div>
+    <label class="field-label" for="publicKey">Waitmark Pay Public Key</label>
+    <input class="input" id="publicKey" autocomplete="off" placeholder="pk_test_... or pk_live_...">
+    <label class="field-label" for="successUrl">Success Return URL</label>
+    <input class="input" id="successUrl" placeholder="https://vortexia.top/">
+    <label class="field-label" for="cancelUrl">Cancel Return URL</label>
+    <input class="input" id="cancelUrl" placeholder="https://vortexia.top/">
+    <label class="field-label" for="minAmount">Minimum Donation (BDT)</label>
+    <input class="input" id="minAmount" type="number" min="1" max="50000" value="10">
+    <div class="admin-actions">
+      <button class="donate" style="width:auto;padding:12px 18px" id="saveSettings">Save in this browser</button>
+      <button class="secondary" id="exportConfig">Export config snippet</button>
+      <button class="secondary" id="clearSettings">Clear settings</button>
+    </div>
+    <div class="status" id="adminStatus" aria-live="polite"></div>
+    <p class="fine">Waitmark’s published checkout fields include public_key, amount, order_id and success_url. Its documentation says Secret Key verification must happen on a backend. The published checkout parameter list does not document a bKash-only selector, so confirm with Waitmark that your brand is configured for bKash only.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'vortexia_support_setup_v1';
+let settings = {publicKey:'',successUrl:location.origin + '/',cancelUrl:location.origin + '/',minAmount:10};
+function loadSettings(){
+  try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); if(saved) settings={...settings,...saved}; } catch(e){}
+  $('publicKey').value=settings.publicKey;
+  $('successUrl').value=settings.successUrl;
+  $('cancelUrl').value=settings.cancelUrl;
+  $('minAmount').value=settings.minAmount;
+  $('customAmount').min=settings.minAmount;
+}
+function readSettings(){
+  return {
+    publicKey:$('publicKey').value.trim(),
+    successUrl:$('successUrl').value.trim(),
+    cancelUrl:$('cancelUrl').value.trim(),
+    minAmount:Math.max(1,Number($('minAmount').value)||10)
+  };
+}
+function setStatus(msg){$('adminStatus').textContent=msg;}
+document.querySelectorAll('.amount').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.amount').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); $('customAmount').value=btn.dataset.amount;
+}));
+$('customAmount').addEventListener('input',()=>document.querySelectorAll('.amount').forEach(b=>b.classList.toggle('active',b.dataset.amount===$('customAmount').value)));
+$('adminOpen').onclick=()=>{const entered=prompt('Enter admin password');if(entered===null)return;if(entered==='vortexia40'){$('adminModal').style.display='block';}else{alert('Incorrect password.');}};
+$('adminClose').onclick=()=>{$('adminModal').style.display='none';};
+$('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))$('adminModal').style.display='none';});
+$('saveSettings').onclick=()=>{
+  settings=readSettings();
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));
+  $('customAmount').min=settings.minAmount;
+  setStatus('Saved on this browser. These settings are not shared with other visitors.');
+};
+$('clearSettings').onclick=()=>{
+  localStorage.removeItem(STORAGE_KEY);
+  settings={publicKey:'',successUrl:location.origin+'/',cancelUrl:location.origin+'/',minAmount:10};
+  loadSettings();setStatus('Local settings cleared.');
+};
+$('exportConfig').onclick=()=>{
+  const s=readSettings();
+  const snippet='const VORTEXIA_CONFIG = '+JSON.stringify(s,null,2)+';';
+  const blob=new Blob([snippet],{type:'text/plain'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vortexia-config.txt';a.click();URL.revokeObjectURL(a.href);
+  setStatus('Config snippet exported. Do not publish any Secret Key.');
+};
+$('donateBtn').onclick=()=>{
+  const amount=Number($('customAmount').value);
+  const s=settings.publicKey ? settings : readSettings();
+  if(!Number.isFinite(amount)||amount<s.minAmount||amount>50000){alert('Please enter a valid amount of at least ৳'+s.minAmount+'.');return;}
+  if(!s.publicKey){alert('Admin Setup থেকে Waitmark Pay Public Key configure করুন.');$('adminModal').style.display='block';return;}
+  if(!/^pk_(test|live)_/.test(s.publicKey)){alert('Please enter a valid Waitmark Pay Public Key (pk_test_ or pk_live_).');return;}
+  if(!/^https?:\/\//i.test(s.successUrl)){alert('Please enter a valid Success Return URL in Admin Setup.');return;}
+  const orderId='VTX-'+Date.now()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  const params=new URLSearchParams({public_key:s.publicKey,amount:amount.toFixed(2),order_id:orderId,success_url:s.successUrl});
+  if(/^https?:\/\//i.test(s.cancelUrl))params.set('cancel_url',s.cancelUrl);
+  // Waitmark documents this browser redirect flow. Production payment verification still requires a backend webhook.
+  location.href='https://pay.waitmark.com/checkout?'+params.toString();
+};
+loadSettings();
+</script>
+</body>
+</html>
